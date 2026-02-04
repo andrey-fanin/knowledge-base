@@ -31,7 +31,38 @@ npm run build
 
 # Просмотр собранного проекта
 npm run preview
+
+# Деплой на GitHub Pages
+npm run deploy
 ```
+
+## Деплой на GitHub Pages
+
+Проект настроен для деплоя на GitHub Pages через ветку `gh-pages`.
+
+### Первоначальная настройка:
+
+1. Создайте репозиторий на GitHub
+2. Добавьте remote:
+   ```bash
+   git remote add origin https://github.com/YOUR_USERNAME/knowledge-base.git
+   ```
+3. Запушьте обе ветки:
+   ```bash
+   git push -u origin master
+   git push -u origin gh-pages
+   ```
+4. В настройках репозитория GitHub (Settings → Pages) выберите источник: `Deploy from a branch` → `gh-pages` → `/ (root)`
+
+### Обновление деплоя:
+
+После внесения изменений в код, выполните:
+```bash
+npm run deploy
+git push origin gh-pages
+```
+
+Это автоматически соберет проект и обновит ветку `gh-pages`.
 
 ## Структура проекта
 
